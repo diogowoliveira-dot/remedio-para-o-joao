@@ -3,48 +3,246 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Remédio para o João</title>
+  <title>Vergonha na Cara® — para o João</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      background: #0a0a0a;
-      font-family: 'Impact', 'Helvetica Neue', Arial, sans-serif;
+      min-height: 100%;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at center, #e8e8e8 0%, #b8b8b8 100%);
+      color: #111;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(ellipse at center, #2a0000 0%, #0a0a0a 70%);
+      padding: 40px 20px;
     }
 
-    h1 {
-      color: #ff2222;
-      font-size: clamp(3rem, 14vw, 18rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      text-align: center;
-      line-height: 0.95;
+    .caixa {
+      width: 100%;
+      max-width: 520px;
+      background: #fafaf6;
+      border-radius: 14px;
+      box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.45),
+        0 18px 36px -18px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      position: relative;
+      transform: rotate(-1.2deg);
+      transition: transform 0.4s ease;
+    }
+
+    .caixa:hover {
+      transform: rotate(0deg) scale(1.015);
+    }
+
+    .topo {
+      background: #c8102e;
+      color: #fff;
+      padding: 8px 22px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      text-shadow:
-        0 0 20px rgba(255, 40, 40, 0.6),
-        0 0 60px rgba(255, 0, 0, 0.4),
-        4px 4px 0 #000;
-      animation: pulse 1.4s ease-in-out infinite;
-      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+    .topo span:last-child {
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .corpo {
+      padding: 28px 28px 22px;
+    }
+
+    .lab {
+      font-size: 0.7rem;
+      letter-spacing: 0.32em;
+      color: #666;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .marca {
+      font-size: clamp(2.4rem, 8vw, 3.6rem);
+      font-weight: 900;
+      color: #c8102e;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .marca sup {
+      font-size: 0.35em;
+      vertical-align: super;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .ativo {
+      font-style: italic;
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #d8d8d2;
+      padding-bottom: 14px;
+    }
+
+    .ativo strong {
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 18px;
+      font-size: 0.82rem;
+      color: #222;
+      margin-bottom: 18px;
+    }
+
+    .grid div span {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 1px;
+    }
+
+    .tarja {
+      background: #c8102e;
+      color: #fff;
+      text-align: center;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 -28px 18px;
+    }
+
+    .bula {
+      background: #fff;
+      border: 1px dashed #c4c4bd;
+      padding: 14px 16px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #333;
+      border-radius: 6px;
+    }
+
+    .bula h3 {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c8102e;
+      margin-bottom: 6px;
+    }
+
+    .bula p + p { margin-top: 6px; }
+
+    .rodape {
+      background: #efece4;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: #555;
+      border-top: 1px solid #e0ddd2;
+    }
+
+    .lote {
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    .barras {
+      display: flex;
+      gap: 1px;
+    }
+
+    .barras i {
+      display: block;
+      width: 2px;
+      background: #111;
+      height: 32px;
+    }
+    .barras i:nth-child(2n) { height: 26px; }
+    .barras i:nth-child(3n) { width: 1px; }
+    .barras i:nth-child(5n) { width: 3px; }
+
+    .selo {
+      position: absolute;
+      top: 80px;
+      right: -10px;
+      background: #1f6f3c;
+      color: #fff;
+      padding: 6px 14px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transform: rotate(8deg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: 1fr; }
+      .selo { top: 70px; font-size: 0.6rem; }
     }
   </style>
 </head>
 <body>
-  <h1>Vergonha<br>na cara!</h1>
+  <div class="caixa">
+    <div class="topo">
+      <span>Uso oral</span>
+      <span>Adultos sem-vergonha</span>
+    </div>
+
+    <div class="selo">Exclusivo p/ João</div>
+
+    <div class="corpo">
+      <div class="lab">Laboratório Dwv Pharma</div>
+      <div class="marca">Vergonha<br>na Cara<sup>®</sup></div>
+      <div class="ativo"><strong>Pudoramina cloridrato</strong> — 500 mg</div>
+
+      <div class="grid">
+        <div><span>Apresentação</span>30 comprimidos revestidos</div>
+        <div><span>Posologia</span>1 cápsula antes de aprontar</div>
+        <div><span>Indicação</span>Crises agudas de cara de pau</div>
+        <div><span>Validade</span>Imediata</div>
+      </div>
+
+      <div class="tarja">Venda sob prescrição da galera</div>
+
+      <div class="bula">
+        <h3>Bula resumida</h3>
+        <p><strong>Indicado para:</strong> João, em episódios de sumiço, papo furado, promessa quebrada e desaparecimento estratégico.</p>
+        <p><strong>Contraindicação:</strong> pessoas que já têm vergonha na cara (não é o seu caso).</p>
+        <p><strong>Reações adversas:</strong> autoconsciência súbita, vontade incontrolável de pedir desculpa, possível constrangimento.</p>
+        <p><strong>Em caso de overdose:</strong> liga pros amigos. Eles vão entender.</p>
+      </div>
+    </div>
+
+    <div class="rodape">
+      <span class="lote">LOTE 0001 · FAB 05/2026</span>
+      <div class="barras">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
