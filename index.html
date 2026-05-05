@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remédio para o João</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: #0a0a0a;
+      font-family: 'Impact', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, #2a0000 0%, #0a0a0a 70%);
+    }
+
+    h1 {
+      color: #ff2222;
+      font-size: clamp(3rem, 14vw, 18rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-align: center;
+      line-height: 0.95;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 20px rgba(255, 40, 40, 0.6),
+        0 0 60px rgba(255, 0, 0, 0.4),
+        4px 4px 0 #000;
+      animation: pulse 1.4s ease-in-out infinite;
+      padding: 0 2rem;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Vergonha<br>na cara!</h1>
+</body>
+</html>
